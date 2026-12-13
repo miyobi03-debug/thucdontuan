@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thực đơn tuần</title>
-<meta name="claude:search" content="Ứng dụng lên thực đơn cơm theo tuần, chọn tuần bằng cuốn lịch: bảng thứ trong tuần với bữa trưa, bữa chiều và trái cây, mỗi món ghi nguyên liệu và giá. Ghi được bữa ăn ngoài và ăn vặt. Có các tab Thực đơn, Uống & vặt (sữa, nước thèm, ăn vặt, điểm danh uống nước), Đủ chất, Đi chợ và Tổng kết chi tiêu tuần. Giao diện sticker đồ ăn mặt cười dễ thương, nền kem, chữ tròn, đổi được sticker bằng ảnh của mình, giống một cuốn sổ meal planner.">
+<meta name="claude:search" content="Ứng dụng lên thực đơn cơm theo tuần, có vòng quay gợi ý món đạm, rau, trái cây mỗi ngày, chọn tuần bằng cuốn lịch: bảng thứ trong tuần với bữa trưa, bữa chiều và trái cây, mỗi món ghi nguyên liệu và giá. Ghi được bữa ăn ngoài và ăn vặt. Có các tab Thực đơn, Uống & vặt (sữa, nước thèm, ăn vặt, điểm danh uống nước), Đủ chất, Đi chợ và Tổng kết chi tiêu tuần. Giao diện sticker đồ ăn mặt cười dễ thương, nền kem, chữ tròn, đổi được sticker bằng ảnh của mình, giống một cuốn sổ meal planner.">
 <meta name="theme-color" content="#d6eafc">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -111,6 +111,7 @@ header{padding:20px 0 10px}
 @media(max-width:600px){.row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row .day{grid-column:1/-1;display:flex;gap:8px;justify-content:start;align-items:center;padding:6px 14px}.row .day small{display:inline}.row.head{display:none}.cell{min-height:88px;padding:10px}.cell::before{content:attr(data-s);font-size:12px;font-weight:800;color:var(--orange)}.dtot{grid-column:1/-1}}
 </style>
 <section class="pane" id="p-thuc-don" role="tabpanel">
+  <button class="spinCta" id="spinBtn"><span data-st="wheel"></span><span><b>Quay món hôm nay</b><small>Gợi ý nên ăn thịt cá gì, rau gì, trái cây gì và lý do</small></span></button>
   <h2><span data-st="bowl"></span>Bảng thực đơn</h2>
   <div id="banner"></div>
   <div class="grid" id="grid"></div>
@@ -290,6 +291,27 @@ header{padding:20px 0 10px}
 .tagb .ic{width:32px;height:32px;opacity:.4}
 .tagb[aria-pressed=true]{background:var(--mint);border:2px solid var(--green)}
 .tagb[aria-pressed=true] .ic{opacity:1}
+.spinCta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(120deg,#ffd9e1,#fff1b8);border-radius:28px;padding:12px 18px;min-height:84px;margin-bottom:22px;box-shadow:0 6px 0 rgb(74 124 196/.18)}
+.spinCta .ic{width:64px;height:64px;animation:bob 2.4s ease-in-out infinite}
+.spinCta b{display:block;font-family:"Baloo 2",sans-serif;font-size:24px;line-height:1.1;color:#3f2f2c}.spinCta small{font-weight:700;color:#8c7b70;font-size:14px}
+.dlg.wide{width:min(720px,100%)}
+.dayp{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.dayp button{min-height:40px;padding:0 14px;background:var(--bg)}.dayp button[aria-pressed=true]{background:var(--yellow);color:#3f2f2c}
+.mrow{display:grid;grid-template-columns:62px repeat(2,minmax(0,1fr));gap:8px;align-items:start;margin-bottom:8px}
+.mrow>b{font-family:"Baloo 2",sans-serif;font-size:18px;text-align:center;padding-top:34px;line-height:1.1}
+.reel{position:relative;height:96px;border-radius:22px;background:var(--bg);overflow:hidden;border:3px solid var(--line)}
+.reel.lock{border-color:var(--orange)}
+.strip{will-change:transform}
+.rcol{display:grid;gap:4px}.why{margin:0;font-size:12.5px;line-height:1.35;color:var(--soft);font-weight:600;padding:0 4px}
+.sw{display:flex;align-items:center;gap:8px;font-weight:800;margin:0 0 12px;cursor:pointer}.sw input{width:22px;height:22px;min-height:0;accent-color:var(--orange)}
+.rit{height:90px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:center;padding:0 34px 0 8px}
+.rit .ic{width:44px;height:44px}.rit b{display:block;font-size:14px;line-height:1.2}.rit small{display:block;font-size:12px;color:var(--soft);font-weight:700}
+.lk{position:absolute;right:4px;top:4px;min-height:30px;width:30px;padding:0;font-size:14px;background:var(--card);z-index:2}
+.reel.lock .lk{background:var(--orange);color:#fff}
+.verdict{background:var(--sky);border-radius:22px;padding:12px 14px;margin-top:10px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 12px;align-items:center}
+.verdict .ic{width:48px;height:48px;grid-row:span 2}.verdict b{font-size:16px}.verdict span{font-size:14px;color:var(--soft)}
+.pbar{height:12px;border-radius:999px;background:var(--card);overflow:hidden;grid-column:1/-1}.pbar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .6s}
+.prof{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+@media(max-width:520px){.mrow>b{padding-top:0}.rit{grid-template-columns:30px minmax(0,1fr);padding:0 30px 0 6px;gap:4px}.rit .ic{width:30px;height:30px}.rit b{font-size:13px}.rit small{font-size:11px}.mrow{grid-template-columns:repeat(2,minmax(0,1fr))}.mrow>b{grid-column:1/-1;text-align:left}}
 .seg{display:flex;gap:6px;margin:12px 0 4px}.seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--bg);border:2px dashed var(--line);padding:0 10px}.seg .ic{width:32px;height:32px}.seg button[aria-pressed=true]{background:var(--yellow);color:#3f2f2c;border:2px solid var(--orange)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .acts .main{background:var(--blue);color:#fff;margin-left:auto}
@@ -334,11 +356,12 @@ drum:`<path d="M62 64l16 16" stroke="#fffaf0" stroke-width="11" stroke-linecap="
 box:`<rect x="12" y="40" width="76" height="44" rx="16" fill="#f7b3b8"/><rect x="8" y="30" width="84" height="16" rx="8" fill="#e2463a"/><path d="M28 74h44" stroke="#fff" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/>${face(50,58,.6)}`,
 coin:`${spark(50,34,30,'#fff3b0')}<circle cx="50" cy="58" r="32" fill="#f9d34a"/><circle cx="50" cy="58" r="23" fill="#fbe27e"/>${face(50,58,.72)}`,
 take:`<path d="M38 30q12-22 24 0" stroke="#e2463a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M18 32h64l-8 58H26z" fill="#ffffff"/><path d="M18 32h64l-2 14H20z" fill="#e2463a"/><path d="M28 58h44" stroke="#f9d34a" stroke-width="5" stroke-linecap="round" opacity=".0"/>${face(50,64,.7)}`,
+wheel:`<path d="M50 6l8 12H42z" fill="#e2463a"/><circle cx="50" cy="56" r="38" fill="#fff"/><path d="M50 56L50 20A36 36 0 0 1 81 38z" fill="#f7a9b0"/><path d="M50 56L81 38A36 36 0 0 1 81 74z" fill="#f9d34a"/><path d="M50 56L81 74A36 36 0 0 1 50 92z" fill="#9fd38f"/><path d="M50 56L50 92A36 36 0 0 1 19 74z" fill="#a9d0f5"/><path d="M50 56L19 74A36 36 0 0 1 19 38z" fill="#f39a3d"/><path d="M50 56L19 38A36 36 0 0 1 50 20z" fill="#c9a7f0"/><circle cx="50" cy="56" r="16" fill="#fffaf0"/>${face(50,55,.42)}`,
 cal:`<rect x="14" y="22" width="72" height="66" rx="16" fill="#fffaf0"/><path d="M14 38a16 16 0 0 1 16-16h40a16 16 0 0 1 16 16v4H14z" fill="#e2463a"/><rect x="30" y="12" width="9" height="18" rx="4.5" fill="#4a7cc4"/><rect x="61" y="12" width="9" height="18" rx="4.5" fill="#4a7cc4"/>${face(50,62,.7)}`,
 g0:`<path d="M24 14h52l-7 76H31z" fill="none" stroke="#9cc3ec" stroke-width="6" stroke-linejoin="round"/>`,
 g1:`<path d="M27 40h46l-4 50H31z" fill="#6aa8e6"/><path d="M24 14h52l-7 76H31z" fill="none" stroke="#4a7cc4" stroke-width="6" stroke-linejoin="round"/><circle cx="44" cy="60" r="3" fill="${E}"/><circle cx="56" cy="60" r="3" fill="${E}"/><path d="M47 65q3 3.5 6 0" stroke="${E}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
 };
-const STK_NAMES={bowl:'Bát cơm',egg:'Trứng',broc:'Bông cải (rau)',fish:'Cá',drum:'Đùi gà (đạm)',orange:'Trái cây',milk:'Hộp sữa',boba:'Trà sữa',coco:'Nước dừa',drop:'Giọt nước',g1:'Ly nước đầy',g0:'Ly nước trống',box:'Hộp cơm',take:'Ăn ngoài',coin:'Đồng xu',cal:'Lịch'};
+const STK_NAMES={bowl:'Bát cơm',egg:'Trứng',broc:'Bông cải (rau)',fish:'Cá',drum:'Đùi gà (đạm)',orange:'Trái cây',milk:'Hộp sữa',boba:'Trà sữa',coco:'Nước dừa',drop:'Giọt nước',g1:'Ly nước đầy',g0:'Ly nước trống',box:'Hộp cơm',wheel:'Vòng quay',take:'Ăn ngoài',coin:'Đồng xu',cal:'Lịch'};
 document.getElementById('defs').innerHTML=Object.entries(SYM).map(([k,v])=>`<symbol id="s-${k}" viewBox="0 0 100 100">${v}</symbol>`).join('');
 let STK={};
 try{STK=JSON.parse(localStorage.getItem('thucdon-stk'))||{}}catch(e){}
@@ -365,20 +388,23 @@ const monday=d=>{d=new Date(d.getFullYear(),d.getMonth(),d.getDate());d.setDate(
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const thisWeek=()=>ymd(monday(new Date()));
+const startWeek=()=>{const d=new Date();if(d.getDay()===0)d.setDate(d.getDate()+1);const k=ymd(monday(d));return k<'2026-12-14'?'2026-12-14':k};
 const newWeek=()=>({meals:{},water:{},drinks:{},bought:{},sup:[]});
 function fixWeek(w){w.meals??={};w.water??={};w.drinks??={};w.bought??={};w.sup??=[];DAYS.forEach(d=>{w.meals[d]??=blank();w.water[d]??=0;w.drinks[d]??={milk:false,extra:[]};w.drinks[d].snack??=[]});return w}
-function fresh(){const w=newWeek();DAYS.forEach(d=>{if(SAMPLE[d])w.meals[d]=JSON.parse(JSON.stringify(SAMPLE[d]))});w.sup=[{n:"Hộp cơm",p:380,done:false}];fixWeek(w);return{v:3,t:0,budget:500,weekend:false,waterGoal:8,milkPrice:8,week:thisWeek(),weeks:{[thisWeek()]:w},hist:[],sample:true}}
+function fresh(){const w=newWeek();w.sup=[{n:"Hộp cơm",p:380,done:false}];fixWeek(w);return{clr1214:1,mv1214:1,v:3,t:0,budget:500,weekend:false,waterGoal:8,milkPrice:8,week:startWeek(),weeks:{[startWeek()]:w},hist:[],sample:false}}
 function migrate(s){
   if(!s||typeof s!=='object')return fresh();
   if(s.meals&&!s.weeks){const k=s.week||thisWeek();s.weeks={[k]:{meals:s.meals,water:s.water||{},drinks:s.drinks||{},bought:s.bought||{},sup:s.sup||[]}};['meals','water','drinks','bought','sup'].forEach(x=>delete s[x])}
-  s.weeks??={};s.hist??=[];s.waterGoal??=8;s.milkPrice??=8;s.budget??=500;s.v=3;
+  s.weeks??={};s.hist??=[];s.waterGoal??=8;s.h??=165;s.wt??=55;s.gram??=200;s.milkPrice??=8;s.budget??=500;s.v=3;
+  if(!s.mv1214){const a='2026-12-07',b='2026-12-14',W2=s.weeks[b];const emptyB=!W2||!Object.values(W2.meals||{}).some(m=>m&&['trua','chieu','trai'].some(k=>m[k]&&(m[k].name||(m[k].items||[]).length)));if(s.weeks[a]&&emptyB){s.weeks[b]=s.weeks[a];delete s.weeks[a]}s.mv1214=1}
+  if(!s.clr1214){const w=s.weeks['2026-12-14'];if(w){w.meals={};w.bought={}}s.sample=false;s.clr1214=1}
   Object.values(s.weeks).forEach(fixWeek);
   return s;
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-S=S?migrate(S):fresh();
-S.week=thisWeek();
+S=migrate(S||fresh());
+S.week=startWeek();
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -449,7 +475,7 @@ function renderGrid(){
   const emptyMenu=!w||!DAYS.some(d=>SLOTS.some(([s])=>filled(w.meals[d][s])));
   const pw=prevWithData();
   $('banner').innerHTML=emptyMenu?`<div class="banner">${st('cal')}<span>Tuần ${esc(wkLabel(S.week))} chưa có món nào.</span>${pw?`<button id="copyPrev">Chép thực đơn tuần ${esc(wkLabel(pw))}</button>`:''}</div>`:'';
-  $('sampleNote').style.display=S.sample&&S.week===thisWeek()?'':'none';
+  $('sampleNote').style.display=S.sample?'':'none';
   $('wkBtn').textContent=S.weekend?'Bỏ T7, CN':'+ Thêm T7, CN';
   $('wkBtn').setAttribute('aria-pressed',S.weekend);
   $('weekLbl').textContent=(S.week===thisWeek()?'Tuần này · ':'')+wkLabel(S.week);
@@ -556,7 +582,7 @@ function goWeek(k){S.week=k;render()}
 /* ---------- dialogs ---------- */
 const ov=$('ov'),dlg=$('dlg');let lastFocus=null;
 function open(html){lastFocus=document.activeElement;dlg.innerHTML=html;ov.classList.add('on');setTimeout(()=>dlg.querySelector('input,button')?.focus(),30)}
-function close(){ov.classList.remove('on');lastFocus?.focus?.()}
+function close(){ov.classList.remove('on');dlg.classList.remove('wide');lastFocus?.focus?.()}
 ov.addEventListener('click',e=>{if(e.target===ov)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))close()});
 
@@ -604,12 +630,13 @@ function drawCal(first){
 
 /* sticker settings */
 function openStk(){
-  open(`<h3 id="dTitle">Sticker của bạn</h3><p style="margin:0 0 12px;color:var(--soft)">Bộ sticker mặc định do app vẽ. Bạn có thể thay từng cái bằng ảnh của mình (ảnh bạn vẽ hoặc đã mua, nên dùng ảnh nền trong suốt PNG).</p><div class="stk">${Object.keys(STK_NAMES).map(k=>`<div class="sk">${st(k)}${STK_NAMES[k]}<div class="ib"><label>Đổi ảnh<input type="file" accept="image/*" data-up="${k}"></label>${STK[k]?`<button data-rs="${k}">Mặc định</button>`:''}</div></div>`).join('')}</div><div class="acts"><button class="main" id="nCancel">Xong</button></div>`);
+  const tg=target(),bmi=num(S.wt)/((num(S.h)/100)**2);
+  open(`<h3 id="dTitle">Thông tin của bạn</h3><div class="prof"><label>Chiều cao (cm)<input id="pH" inputmode="numeric" value="${esc(S.h)}"></label><label>Cân nặng (kg)<input id="pW" inputmode="decimal" value="${esc(S.wt)}"></label><label style="grid-column:1/-1">Mỗi ngày ăn bao nhiêu gram thịt/cá<input id="pG" inputmode="numeric" value="${esc(S.gram)}"></label></div><p style="margin:0 0 18px;font-weight:700" id="pInfo">Đạm nên ăn mỗi ngày khoảng ${tg}g${isFinite(bmi)&&bmi>0?` · BMI ${bmi.toFixed(1).replace('.',',')}`:''}. Vòng quay dùng số này để gợi ý có nên uống sữa không.</p><h3>Sticker của bạn</h3><p style="margin:0 0 12px;color:var(--soft)">Bộ sticker mặc định do app vẽ. Bạn có thể thay từng cái bằng ảnh của mình (ảnh bạn vẽ hoặc đã mua, nên dùng ảnh nền trong suốt PNG).</p><div class="stk">${Object.keys(STK_NAMES).map(k=>`<div class="sk">${st(k)}${STK_NAMES[k]}<div class="ib"><label>Đổi ảnh<input type="file" accept="image/*" data-up="${k}"></label>${STK[k]?`<button data-rs="${k}">Mặc định</button>`:''}</div></div>`).join('')}</div><div class="acts"><button class="main" id="nCancel">Xong</button></div>`);
 }
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=160,r=Math.min(1,s/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let d=c.toDataURL('image/webp',.85);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/png');res(d)};im.onerror=rej;im.src=u})}
 function refreshStickers(){renderTabs();showTab(tab);paintStatic();render()}
 
-dlg.addEventListener('input',e=>{if(e.target.closest('#ings')||e.target.id==='mName'||e.target.id==='mOp')updDlg()});
+dlg.addEventListener('input',e=>{if(e.target.id==='pG'){S.gram=num($('pG').value)||S.gram;save();return}if(e.target.id==='pH'||e.target.id==='pW'){S.h=num($('pH').value)||S.h;S.wt=num($('pW').value)||S.wt;save();const b=num(S.wt)/((num(S.h)/100)**2);$('pInfo').textContent=`Đạm nên ăn mỗi ngày khoảng ${target()}g · BMI ${b.toFixed(1).replace('.',',')}. Vòng quay dùng số này để gợi ý có nên uống sữa không.`;return}if(e.target.closest('#ings')||e.target.id==='mName'||e.target.id==='mOp')updDlg()});
 dlg.addEventListener('change',async e=>{
   const k=e.target.dataset.up;if(!k||!e.target.files[0])return;
   try{const d=await shrink(e.target.files[0]);if(okImg(d)){STK[k]=d;saveStk();refreshStickers();openStk()}}catch(err){}
@@ -630,7 +657,107 @@ dlg.addEventListener('click',e=>{
 });
 dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='file'&&$('mSave')){e.preventDefault();$('mSave').click()}});
 
+
+/* ---------- vòng quay món ---------- */
+// số liệu ước tính trên 100g thịt/cá sống: g đạm, giá nghìn đồng
+const PROT=[
+ {id:'cahoi',n:'Cá hồi',g:20,k:40,tag:'ca',ic:'fish',why:'Giàu omega-3, tính là một bữa cá trong tuần.'},
+ {id:'ucga',n:'Ức gà',g:23,k:10,tag:'dam',ic:'drum',why:'Nhiều đạm, ít mỡ, giá mềm.'},
+ {id:'thitbam',n:'Thịt heo bằm',g:18,k:13,tag:'dam',ic:'drum',why:'Rẻ, nấu được nhiều kiểu, hợp khi muốn tiết kiệm.'},
+ {id:'bo',n:'Thịt bò',g:21,k:28,tag:'dam',ic:'drum',why:'Có nhiều sắt, đổi vị cho bữa ăn.'},
+ {id:'tom',n:'Tôm',g:18,k:25,tag:'ca',ic:'fish',why:'Nhiều đạm, ít mỡ, tính là một bữa hải sản.'}];
+const VEG=[['Rau muống',7],['Cải ngọt',8],['Cải thìa',8],['Rau dền',7],['Mồng tơi',7],['Bông cải xanh',15],['Cải bó xôi',12],['Xà lách',8],['Mướp',8],['Bầu',8],['Bí xanh',8],['Bí đỏ',10],['Ớt chuông',12]].map(([n,k],i)=>({id:'v'+i,n,k,ic:'broc'}));
+const FRU=[['Chuối',4],['Ổi',5],['Cam',6],['Đu đủ',6],['Táo',10],['Thanh long',7],['Dưa hấu',6],['Xoài',8]].map(([n,k],i)=>({id:'f'+i,n,k,ic:'orange'}));
+const MILK_G=6,RICE_G=4;
+const target=()=>Math.round(0.8*(num(S.wt)||55));
+const gramDay=()=>Math.min(600,Math.max(50,num(S.gram)||200));
+let SP=null;
+const mealText=(w,d)=>w?['trua','chieu','trai'].map(s=>{const m=w.meals[d][s];return (m.name+' '+m.items.map(i=>i.n).join(' ')).toLowerCase()}).join(' '):'';
+function ctx(){
+  const w=W(),di=DAYS.indexOf(SP.day),prev=di>0?DAYS[di-1]:null;
+  const week=DAYS.filter(d=>d!==SP.day).map(d=>mealText(w,d)).join(' | '),yest=prev?mealText(w,prev):'';
+  const N=nutrition(),fish=N.find(g=>g.k==='ca'),T=totals();
+  const emptyDays=days().filter(d=>!w||!['trua','chieu'].some(s=>filled(w.meals[d][s]))).length||1;
+  const allow=(num(S.budget)-T.eat)/emptyDays;
+  return{week,yest,fishLeft:Math.max(0,fish.need-fish.h),tight:allow<45,allow};
+}
+const has=(t,n)=>t.includes(n.toLowerCase());
+function pick(list,weight,avoid=[]){const ws=list.map(x=>avoid.includes(x.id)?0:Math.max(0,weight(x)));const sum=ws.reduce((a,b)=>a+b,0);let r=Math.random()*sum;for(let i=0;i<list.length;i++){r-=ws[i];if(r<=0&&ws[i]>0)return list[i]}return list.find((x,i)=>ws[i]>0)||list[0]}
+function roll(keep){
+  const c=ctx(),o={...SP.r},gr=SP.diff?gramDay()/2:gramDay();
+  const pw=x=>(has(c.yest,x.n)?.15:1)*(has(c.week,x.n)?.5:1)*(x.tag==='ca'&&c.fishLeft?3:1)*(c.tight?(x.k*gr/100<=30?3:.25):1);
+  const vw=x=>(has(c.yest,x.n)?.2:1)*(has(c.week,x.n)?.5:1);
+  const fw=x=>(has(c.yest,x.n)?.3:1);
+  const P=['p1'].concat(SP.diff?['p2']:[]),Vv=['v1'].concat(SP.diff?['v2']:[]);
+  P.forEach((k,i)=>{if(!keep[k]||!o[k])o[k]=pick(PROT,pw,i?[o.p1.id]:[])});
+  Vv.forEach((k,i)=>{if(!keep[k]||!o[k])o[k]=pick(VEG,vw,i?[o.v1.id]:[])});
+  if(!keep.f||!o.f)o.f=pick(FRU,fw);
+  if(!SP.diff){delete o.p2;delete o.v2}
+  SP.c=c;return o;
+}
+function whyP(x){const c=SP.c,r=[x.why];
+  if(x.tag==='ca'&&c.fishLeft)r.push(`Tuần này còn thiếu ${c.fishLeft} bữa cá.`);
+  if(!has(c.week,x.n))r.push('Chưa ăn lần nào tuần này.');
+  else if(!has(c.yest,x.n))r.push('Hôm trước chưa ăn, đổi vị được.');
+  if(c.tight)r.push('Ngân sách còn ít nên app ưu tiên loại rẻ.');
+  return r.join(' ')}
+function whyV(x){const c=SP.c;return !has(c.week,x.n)?'Chưa ăn tuần này, đổi rau cho đa dạng.':!has(c.yest,x.n)?'Khác rau hôm trước.':'Ăn lại cũng được, rau này dễ mua.'}
+function whyF(x){const c=SP.c;return !has(c.yest,x.n)?'Khác trái cây hôm trước.':'Ăn lại cũng được nè.'}
+const gr=()=>SP.diff?gramDay()/2:gramDay();
+const pPrice=x=>Math.round(x.k*gr()/100*10)/10,pG=x=>Math.round(x.g*gr()/100);
+const REEL_KIND=k=>k[0]==='p'?'p':k[0]==='v'?'v':'f';
+function ritHTML(x,k){const t=REEL_KIND(k);
+  const sub=t==='p'?`${gr()}g · ~${pG(x)}g đạm · ~${fk(pPrice(x))}`:`~${fk(x.k)}`;
+  return `<div class="rit">${st(x.ic)}<span><b>${esc(x.n)}</b><small>${sub}</small></span></div>`}
+function reelHTML(k){const x=SP.r[k],t=REEL_KIND(k);return `<div class="rcol"><div class="reel ${SP.lock[k]?'lock':''}" id="r-${k}"><button class="lk" data-lock="${k}" aria-pressed="${!!SP.lock[k]}" aria-label="Giữ ${esc(x.n)}">${SP.lock[k]?'✓':'♡'}</button><div class="strip">${ritHTML(x,k)}</div></div><p class="why">${esc(t==='p'?whyP(x):t==='v'?whyV(x):whyF(x))}</p></div>`}
+function openSpin(){
+  const td=todayKey(),ds=days(),w=W();
+  const firstEmpty=ds.find(d=>!w||!['trua','chieu'].some(s=>filled(w.meals[d][s])));
+  SP={day:td&&ds.includes(td)?td:(firstEmpty||ds[0]),lock:{},r:{},diff:false};
+  SP.r=roll({});
+  open(`<h3 id="dTitle">${st('wheel')}Hôm nay ăn gì?</h3><div class="dayp" id="dayp"></div><label class="sw"><input type="checkbox" id="diffT"> Trưa, chiều khác món</label><div id="spinBody"></div><div class="acts"><button id="nCancel">Đóng</button><button id="doSpin">Quay lại</button><button class="main" id="addSpin">Thêm vào thực đơn</button></div>`);
+  dlg.classList.add('wide');drawSpin();animate(Object.keys(SP.r));
+}
+function drawSpin(){
+  $('dayp').innerHTML=days().map(d=>`<button type="button" data-sday="${d}" aria-pressed="${d===SP.day}">${d}${d===todayKey()?' · hôm nay':''}</button>`).join('');
+  const r=SP.r,ps=[r.p1,r.p2].filter(Boolean),gt=ps.reduce((a,x)=>a+pG(x),0)+2*RICE_G,tg=target(),need=gt<tg;
+  const cost=ps.reduce((a,x)=>a+pPrice(x),0)+[r.v1,r.v2].filter(Boolean).reduce((a,x)=>a+x.k,0)+r.f.k;
+  const rows=SP.diff?`<div class="mrow"><b>Trưa</b>${reelHTML('p1')}${reelHTML('v1')}</div><div class="mrow"><b>Chiều</b>${reelHTML('p2')}${reelHTML('v2')}</div>`:`<div class="mrow"><b>Cả ngày</b>${reelHTML('p1')}${reelHTML('v1')}</div>`;
+  $('spinBody').innerHTML=`${rows}<div class="mrow"><b>Trái cây</b>${reelHTML('f')}<span style="font-size:14px;color:var(--soft);font-weight:700">Cả ngày khoảng <b style="color:var(--ink)">${fk(Math.round(cost))}</b>${SP.diff?'':'<br>Nấu một lần, chia trưa và chiều.'}<br>Món gì thì bạn tự nghĩ nha!</span></div>
+  <div class="verdict">${st('milk')}<b>${need?`Nên uống 1 hộp sữa hôm nay`:`Đạm hôm nay đã đủ, sữa uống hay không tuỳ bạn`}</b><span>Đạm ước tính ${gt}g${need?` + sữa ${MILK_G}g = ${gt+MILK_G}g`:''} / mức nên ăn khoảng ${tg}g (0,8g × ${num(S.wt)}kg)</span><span class="pbar"><i style="width:${Math.min(100,(gt+(need?MILK_G:0))/tg*100)}%"></i></span></div>
+  <p class="note">Bấm ♡ để giữ loại ưng ý rồi "Quay lại" để đổi phần còn lại. Lượng thịt/cá mỗi ngày (${gramDay()}g) chỉnh ở nút ⚙. Đạm và giá là số ước tính, đã tính 2 chén cơm khoảng ${2*RICE_G}g đạm; mức đạm theo khuyến nghị tối thiểu 0,8g/kg cân nặng cho người lớn (<a href="https://www.vinmec.com/vie/bai-viet/co-nguoi-binh-thuong-can-bao-nhieu-protein-vi">nguồn</a>), chỉ để tham khảo.</p>`;
+  $('diffT').checked=SP.diff;
+}
+function animate(keys){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  keys.forEach((k,i)=>{const el=document.querySelector('#r-'+k+' .strip');if(!el)return;const t=REEL_KIND(k),pool=t==='p'?PROT:t==='v'?VEG:FRU;
+    const fill=Array.from({length:12},()=>pool[Math.floor(Math.random()*pool.length)]);
+    el.innerHTML=fill.map(x=>ritHTML(x,k)).join('')+ritHTML(SP.r[k],k);
+    el.style.transition='none';el.style.transform='translateY(0)';void el.offsetHeight;
+    el.style.transition=`transform ${0.9+i*0.25}s cubic-bezier(.15,.85,.25,1)`;el.style.transform=`translateY(-${12*90}px)`;});
+}
+function spinAgain(){SP.r=roll(SP.lock);drawSpin();animate(Object.keys(SP.r).filter(k=>!SP.lock[k]))}
+function addSpin(force){
+  const w=WW(),d=SP.day,r=SP.r;
+  if(!force&&['trua','chieu','trai'].some(s=>filled(w.meals[d][s]))){$('spinBody').insertAdjacentHTML('afterbegin',`<div class="banner" style="background:var(--pinkbg)">${st('bowl')}<span>${d} đã có món. Ghi đè bằng gợi ý vừa quay?</span><button id="addForce">Ghi đè</button></div>`);return}
+  const g=gr()+'g';
+  const meal=(p,v)=>({name:p.n+' + '+v.n,items:[{n:p.n,q:g,p:pPrice(p)},{n:v.n,q:'1 phần',p:v.k}],tags:[p.tag,'rau']});
+  w.meals[d].trua=meal(r.p1,r.v1);
+  w.meals[d].chieu=SP.diff?meal(r.p2,r.v2):{name:'Cùng món trưa: '+r.p1.n+' + '+r.v1.n,items:[],tags:[r.p1.tag,'rau']};
+  w.meals[d].trai={name:r.f.n,items:[{n:r.f.n,q:'1 phần',p:r.f.k}]};
+  S.sample=false;save();close();showTab('thuc-don',true);render();
+}
+dlg.addEventListener('change',e=>{if(e.target.id==='diffT'&&SP){SP.diff=e.target.checked;SP.r=roll(SP.lock);drawSpin();animate(Object.keys(SP.r))}});
+dlg.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!SP||!$('spinBody'))return;
+  if(b.dataset.sday){SP.day=b.dataset.sday;SP.c=ctx();drawSpin()}
+  else if(b.dataset.lock){const k=b.dataset.lock;SP.lock[k]=!SP.lock[k];drawSpin()}
+  else if(b.id==='doSpin')spinAgain();
+  else if(b.id==='addSpin')addSpin(false);
+  else if(b.id==='addForce')addSpin(true);
+});
 /* ---------- events ---------- */
+$('spinBtn').addEventListener('click',openSpin);
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){showTab(b.dataset.tab,true);window.scrollTo({top:0,behavior:'smooth'})}});
 $('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=TABS.findIndex(t=>t[0]===tab),j=(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;showTab(TABS[j][0],true);$('t-'+TABS[j][0]).focus()});
 window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
