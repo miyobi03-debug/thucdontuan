@@ -5,11 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thực đơn tuần</title>
 <meta name="claude:search" content="Ứng dụng lên thực đơn cơm theo tuần, chọn tuần bằng cuốn lịch: bảng thứ trong tuần với bữa trưa, bữa chiều và trái cây, mỗi món ghi nguyên liệu và giá. Ghi được bữa ăn ngoài và ăn vặt. Có các tab Thực đơn, Uống & vặt (sữa, nước thèm, ăn vặt, điểm danh uống nước), Đủ chất, Đi chợ và Tổng kết chi tiêu tuần. Giao diện sticker đồ ăn mặt cười dễ thương, nền kem, chữ tròn, đổi được sticker bằng ảnh của mình, giống một cuốn sổ meal planner.">
+<meta name="theme-color" content="#d6eafc">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thực đơn">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="icon-64.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#1e1f2e);--card:light-dark(#ffffff,#2a2b3e);--ink:light-dark(#3f2f2c,#f6ede0);--soft:light-dark(#8c7b70,#b8ac9e);--line:light-dark(#efe3cf,#3b3c55);--pink:#f7a9b0;--pinkbg:light-dark(#fde2e1,#47303d);--blue:#4a7cc4;--sky:light-dark(#dcebfb,#2b3a55);--yellow:#f9d34a;--green:#4f9d5f;--mint:light-dark(#dcefd9,#2c4232);--orange:#f07a2a;--warn:light-dark(#d93a3a,#ff7b7b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#d6eafc;--card:light-dark(#ffffff,#2a2b3e);--ink:light-dark(#3f2f2c,#f6ede0);--soft:light-dark(#8c7b70,#b8ac9e);--line:light-dark(#cfe2f5,#3b3c55);--pink:#f7a9b0;--pinkbg:light-dark(#fde2e1,#47303d);--blue:#4a7cc4;--sky:light-dark(#eef6ff,#2b3a55);--yellow:#f9d34a;--green:#4f9d5f;--mint:light-dark(#dcefd9,#2c4232);--orange:#f07a2a;--warn:light-dark(#d93a3a,#ff7b7b)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.05;margin:0}
@@ -35,7 +45,7 @@ h2 .ic{width:46px;height:46px}
 header{padding:20px 0 10px}
 .hd{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
 .hd h1{font-size:clamp(36px,7vw,50px);display:flex;align-items:center;gap:10px}
-.hd h1 .ic{width:clamp(48px,9vw,64px);height:clamp(48px,9vw,64px);animation:bob 2.6s ease-in-out infinite}
+.hd h1 .logo{border-radius:22%;box-shadow:0 6px 14px rgb(47 90 158/.25);width:clamp(48px,9vw,64px);height:clamp(48px,9vw,64px);animation:bob 2.6s ease-in-out infinite}
 .tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .wk{display:flex;align-items:center;background:var(--card);border-radius:999px;padding:3px}
 .wk button{background:transparent;padding:0 12px}
@@ -50,7 +60,7 @@ header{padding:20px 0 10px}
 </style>
 <header class="wrap">
   <div class="hd">
-    <h1><span data-st="bowl"></span>Thực đơn tuần</h1>
+    <h1><img class="logo" src="icon-180.png" alt="">Thực đơn tuần</h1>
     <div class="tools">
       <div class="wk"><button id="prevW" aria-label="Tuần trước">‹</button><button class="cur" id="calBtn" aria-label="Chọn tuần trên lịch"><span data-st="cal"></span><span id="weekLbl">Tuần này</span></button><button id="nextW" aria-label="Tuần sau">›</button></div>
       <label class="budget">Ngân sách <input id="budget" inputmode="numeric" aria-label="Ngân sách ăn uống mỗi tuần, nghìn đồng"> k</label>
